@@ -3,23 +3,97 @@
 
   const sections = Array.from(document.querySelectorAll("main > section[id]"));
   const navigationLinks = Array.from(
-    document.querySelectorAll(".navegacion a[href^='#']"),
+    document.querySelectorAll(".navegacion__enlace[href^='#']"),
   );
+  const navigation = document.querySelector(".navegacion");
+  const navigationIndicator = navigation.querySelector(
+    ".navegacion__indicador",
+  );
+  const contactLink = document.querySelector(".encabezado__contacto[href^='#']");
   const header = document.querySelector(".encabezado");
   const sectionIds = new Set(sections.map((section) => section.id));
+  const motionPreference = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  );
+  const reduceMotion = motionPreference.matches;
+  let activeSectionId = null;
 
-  const setActiveSection = (sectionId) => {
+  const moveNavigationIndicator = (activeLink, ensureVisible) => {
+    if (!navigationIndicator) {
+      return;
+    }
+
+    if (!activeLink) {
+      navigationIndicator.classList.remove("is-visible");
+      return;
+    }
+
+    const navigationBounds = navigation.getBoundingClientRect();
+    const linkBounds = activeLink.getBoundingClientRect();
+    const indicatorX =
+      linkBounds.left - navigationBounds.left + navigation.scrollLeft;
+
+    navigationIndicator.style.setProperty(
+      "--indicador-x",
+      `${indicatorX}px`,
+    );
+    navigationIndicator.style.setProperty(
+      "--indicador-ancho",
+      `${linkBounds.width}px`,
+    );
+    navigationIndicator.classList.add("is-visible");
+
+    const visibleLeft = navigationBounds.left + navigation.clientLeft;
+    const visibleRight = visibleLeft + navigation.clientWidth;
+    let targetScrollLeft = navigation.scrollLeft;
+
+    if (linkBounds.left < visibleLeft) {
+      targetScrollLeft = indicatorX;
+    } else if (linkBounds.right > visibleRight) {
+      targetScrollLeft =
+        indicatorX + linkBounds.width - navigation.clientWidth;
+    }
+
+    if (ensureVisible && targetScrollLeft !== navigation.scrollLeft) {
+      navigation.scrollTo({
+        left: Math.max(
+          0,
+          Math.min(targetScrollLeft, navigation.scrollWidth - navigation.clientWidth),
+        ),
+        behavior: motionPreference.matches ? "auto" : "smooth",
+      });
+    }
+  };
+
+  const setActiveSection = (sectionId, ensureIndicatorVisible) => {
     if (!sectionIds.has(sectionId)) {
       return;
     }
 
+    const sectionChanged = activeSectionId !== sectionId;
+    activeSectionId = sectionId;
+    let activeLink = null;
     navigationLinks.forEach((link) => {
       if (link.hash.slice(1) === sectionId) {
         link.setAttribute("aria-current", "location");
+        activeLink = link;
       } else {
         link.removeAttribute("aria-current");
       }
     });
+
+    if (contactLink) {
+      if (contactLink.hash.slice(1) === sectionId) {
+        contactLink.setAttribute("aria-current", "location");
+      } else {
+        contactLink.removeAttribute("aria-current");
+      }
+    }
+
+    moveNavigationIndicator(
+      activeLink,
+      sectionChanged || ensureIndicatorVisible,
+    );
   };
 
   const findSectionAtReadingLine = () => {
@@ -31,7 +105,7 @@
     });
   };
 
-  const updateActiveSection = () => {
+  const updateActiveSection = (ensureIndicatorVisible) => {
     const isAtPageBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 1;
@@ -40,7 +114,7 @@
       : findSectionAtReadingLine();
 
     if (section) {
-      setActiveSection(section.id);
+      setActiveSection(section.id, ensureIndicatorVisible);
     }
   };
 
@@ -79,18 +153,21 @@
 
       const viewportHeight = window.innerHeight;
       const readingLine = Math.min(
-        Math.ceil(header.getBoundingClientRect().height + 24),
+        Math.ceil(header.getBoundingClientRect().bottom + 24),
         viewportHeight - 1,
       );
       const bottomInset = Math.max(0, viewportHeight - readingLine - 1);
 
-      activeSectionObserver = new IntersectionObserver(updateActiveSection, {
-        rootMargin: `-${readingLine}px 0px -${bottomInset}px 0px`,
-        threshold: 0,
-      });
+      activeSectionObserver = new IntersectionObserver(
+        () => updateActiveSection(),
+        {
+          rootMargin: `-${readingLine}px 0px -${bottomInset}px 0px`,
+          threshold: 0,
+        },
+      );
 
       sections.forEach((section) => activeSectionObserver.observe(section));
-      updateActiveSection();
+      updateActiveSection(true);
     };
 
     observeActiveSection();
@@ -109,9 +186,6 @@
     updateActiveSection();
   }
 
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   const revealTargets = Array.from(document.querySelectorAll("[data-reveal]"));
 
   if (!reduceMotion && "IntersectionObserver" in window && revealTargets.length) {
