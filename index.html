@@ -3,17 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio personal</title>
+  <meta name="theme-color" content="#080808">
+  <title>Elias Olmedo | Portfolio personal</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-  <header>
-    <h1>Portfolio personal</h1>
+  <header class="encabezado">
+    <div class="contenedor encabezado__interior">
+      <a class="identidad" href="#inicio" aria-label="Elias Olmedo, ir al inicio">
+        <span class="identidad__marca" aria-hidden="true">EO</span>
+        <span class="identidad__nombre">Elias Olmedo</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a class="navegacion__enlace" href="#inicio" aria-current="page">Inicio</a>
+        <a class="navegacion__enlace" href="#sobre-mi">Sobre mí</a>
+        <a class="navegacion__enlace" href="#habilidades">Habilidades</a>
+        <a class="navegacion__enlace" href="#proyectos">Proyectos</a>
+        <a class="boton boton--encabezado" href="#contacto">Contactame</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="inicio" aria-labelledby="titulo-inicio">
-      <h2 id="titulo-inicio">Inicio</h2>
+    <section class="inicio" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="contenedor inicio__contenido">
+        <div class="inicio__texto">
+          <p class="inicio__saludo">Hola, soy</p>
+          <h1 class="inicio__titulo" id="titulo-inicio">Elias <span>Olmedo</span></h1>
+          <p class="inicio__descripcion">
+            Me interesa la tecnología y el desarrollo web, y disfruto crear soluciones
+            digitales funcionales, cuidadas y pensadas para las personas.
+          </p>
+          <div class="inicio__acciones">
+            <a class="boton boton--principal" href="#proyectos">Ver mis proyectos</a>
+            <a class="boton boton--secundario" href="#sobre-mi">Conocer más</a>
+          </div>
+        </div>
+
+        <div class="inicio__visual" aria-hidden="true">
+          <div class="visual-tecnologico">
+            <div class="visual-tecnologico__marco"></div>
+            <div class="visual-tecnologico__orbita visual-tecnologico__orbita--exterior"></div>
+            <div class="visual-tecnologico__orbita visual-tecnologico__orbita--interior"></div>
+            <span class="visual-tecnologico__punto visual-tecnologico__punto--superior"></span>
+            <span class="visual-tecnologico__punto visual-tecnologico__punto--inferior"></span>
+            <div class="visual-tecnologico__centro">
+              <span class="visual-tecnologico__simbolo">&lt;/&gt;</span>
+              <span class="visual-tecnologico__linea"></span>
+              <span class="visual-tecnologico__texto">IDEAS EN MOVIMIENTO</span>
+            </div>
+            <div class="visual-tecnologico__etiqueta visual-tecnologico__etiqueta--superior">
+              <span>CREATIVIDAD</span>
+              <span class="visual-tecnologico__acento">+</span>
+            </div>
+            <div class="visual-tecnologico__etiqueta visual-tecnologico__etiqueta--inferior">
+              <span class="visual-tecnologico__estado"></span>
+              <span>TECNOLOGÍA / WEB</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="sobre-mi" aria-labelledby="titulo-sobre-mi">
