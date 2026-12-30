@@ -171,8 +171,79 @@
       </div>
     </section>
 
-    <section id="proyectos" aria-labelledby="titulo-proyectos">
-      <h2 id="titulo-proyectos">Proyectos</h2>
+    <section class="proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
+      <div class="contenedor proyectos__contenido">
+        <h2 class="proyectos__titulo" id="titulo-proyectos">Proyectos</h2>
+
+        <article class="proyecto-card" aria-labelledby="titulo-nutritraining">
+          <div class="proyecto-card__principal">
+            <figure class="proyecto-card__captura">
+              <figcaption>Espacio para una captura real del proyecto</figcaption>
+            </figure>
+
+            <div class="proyecto-card__resumen">
+              <div class="proyecto-card__marcadores">
+                <span class="proyecto-card__tipo">Proyecto personal</span>
+                <span class="proyecto-card__estado">
+                  <span class="proyecto-card__estado-punto" aria-hidden="true"></span>
+                  Actualmente en funcionamiento
+                </span>
+              </div>
+              <h3 class="proyecto-card__titulo" id="titulo-nutritraining">NutriTraining</h3>
+              <p class="proyecto-card__fecha">Realizado el año pasado</p>
+              <p class="proyecto-card__descripcion">
+                NutriTraining es una plataforma web de nutrición deportiva que reúne información,
+                herramientas y recursos interactivos para acompañar a las personas en sus objetivos
+                de entrenamiento y alimentación.
+              </p>
+            </div>
+          </div>
+
+          <div class="proyecto-card__detalles">
+            <section class="proyecto-card__funcionalidades" aria-labelledby="titulo-funcionalidades">
+              <h4 class="proyecto-card__subtitulo" id="titulo-funcionalidades">
+                Funcionalidades principales
+              </h4>
+              <ul class="proyecto-card__lista">
+                <li>Calculadora nutricional para estimar requerimientos calóricos y distribución de macronutrientes.</li>
+                <li>Planes de alimentación semanales para pérdida de peso, ganancia muscular y mantenimiento físico.</li>
+                <li>Información sobre nutrición deportiva, macronutrientes e hidratación.</li>
+                <li>Muro de motivación con frases de deportistas y posibilidad de publicar contenido.</li>
+                <li>Juegos educativos relacionados con la nutrición.</li>
+                <li>Acceso desde dispositivos móviles mediante código QR.</li>
+              </ul>
+            </section>
+
+            <aside class="proyecto-card__tecnologias" aria-labelledby="titulo-tecnologias-proyecto">
+              <h4 class="proyecto-card__subtitulo" id="titulo-tecnologias-proyecto">
+                Tecnologías utilizadas
+              </h4>
+              <ul class="proyecto-card__tecnologias-lista">
+                <li>
+                  <img src="recursos/iconos/html5.svg" alt="" aria-hidden="true">
+                  <span>HTML5</span>
+                </li>
+                <li>
+                  <img src="recursos/iconos/css3.svg" alt="" aria-hidden="true">
+                  <span>CSS3</span>
+                </li>
+                <li>
+                  <img src="recursos/iconos/javascript.svg" alt="" aria-hidden="true">
+                  <span>JavaScript</span>
+                </li>
+                <li>
+                  <img src="recursos/iconos/php.svg" alt="" aria-hidden="true">
+                  <span>PHP</span>
+                </li>
+              </ul>
+              <p class="proyecto-card__repositorio">
+                <span>Repositorio de GitHub</span>
+                <span class="proyecto-card__repositorio-estado">Enlace pendiente</span>
+              </p>
+            </aside>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="contacto" aria-labelledby="titulo-contacto">
