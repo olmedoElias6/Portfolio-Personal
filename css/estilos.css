@@ -597,3 +597,123 @@ a:focus-visible {
     padding: 1.5rem;
   }
 }
+
+.habilidades {
+  border-top: 1px solid rgb(212 175 55 / 12%);
+  background:
+    radial-gradient(ellipse at 12% 85%, rgb(0 168 107 / 3%), transparent 30%),
+    var(--color-negro);
+}
+
+.habilidades__contenido {
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+}
+
+.habilidades__titulo {
+  margin: 0 0 2.5rem;
+  font-size: clamp(2.4rem, 4.5vw, 3.75rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.habilidades__titulo::after {
+  display: block;
+  width: 58px;
+  height: 2px;
+  margin-top: 1.2rem;
+  background: linear-gradient(90deg, var(--color-dorado) 0 82%, var(--color-verde) 82%);
+  content: "";
+}
+
+.habilidades__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.habilidad-card {
+  position: relative;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid rgb(212 175 55 / 18%);
+  background: linear-gradient(145deg, var(--color-gris-oscuro), #101010);
+}
+
+.habilidad-card::before {
+  position: absolute;
+  top: -1px;
+  left: 1.5rem;
+  width: 54px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-dorado) 0 84%, var(--color-verde) 84%);
+  content: "";
+}
+
+.habilidad-card__titulo {
+  margin: 0 0 1.2rem;
+  color: var(--color-blanco);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.habilidad-card__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habilidad-item {
+  display: flex;
+  min-width: 0;
+  min-height: 66px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid rgb(255 255 255 / 7%);
+  background: rgb(8 8 8 / 55%);
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+.habilidad-item__icono {
+  display: block;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  object-fit: contain;
+  padding: 4px;
+  border: 1px solid rgb(212 175 55 / 40%);
+}
+
+.habilidad-item__icono--github {
+  padding: 6px;
+  background-color: var(--color-blanco);
+}
+
+.habilidad-card:last-child .habilidad-item:last-child .habilidad-item__icono {
+  border-color: rgb(0 168 107 / 38%);
+}
+
+@media (max-width: 760px) {
+  .habilidades__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .habilidades__contenido {
+    padding-block: 4.5rem;
+  }
+
+  .habilidades__grid {
+    gap: 1rem;
+  }
+
+  .habilidad-card__lista {
+    grid-template-columns: 1fr;
+  }
+}
