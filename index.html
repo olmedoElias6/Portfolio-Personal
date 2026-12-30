@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
+  <meta name="theme-color" content="#0B0C0E">
   <title>Elias Olmedo | Portfolio personal</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/portfolio.js" defer></script>
 </head>
 <body>
   <header class="encabezado">
@@ -16,7 +17,7 @@
       </a>
 
       <nav class="navegacion" aria-label="Navegación principal">
-        <a class="navegacion__enlace" href="#inicio" aria-current="page">Inicio</a>
+        <a class="navegacion__enlace" href="#inicio">Inicio</a>
         <a class="navegacion__enlace" href="#sobre-mi">Sobre mí</a>
         <a class="navegacion__enlace" href="#habilidades">Habilidades</a>
         <a class="navegacion__enlace" href="#proyectos">Proyectos</a>
@@ -29,19 +30,19 @@
     <section class="inicio" id="inicio" aria-labelledby="titulo-inicio">
       <div class="contenedor inicio__contenido">
         <div class="inicio__texto">
-          <p class="inicio__saludo">Hola, soy</p>
-          <h1 class="inicio__titulo" id="titulo-inicio">Elias <span>Olmedo</span></h1>
-          <p class="inicio__descripcion">
+          <p class="inicio__saludo" data-reveal="up">Hola, soy</p>
+          <h1 class="inicio__titulo" id="titulo-inicio" data-reveal="up">Elias <span>Olmedo</span></h1>
+          <p class="inicio__descripcion" data-reveal="up">
             Me interesa la tecnología y el desarrollo web, y disfruto crear soluciones
             digitales funcionales, cuidadas y pensadas para las personas.
           </p>
-          <div class="inicio__acciones">
+          <div class="inicio__acciones" data-reveal="up">
             <a class="boton boton--principal" href="#proyectos">Ver mis proyectos</a>
             <a class="boton boton--secundario" href="#sobre-mi">Conocer más</a>
           </div>
         </div>
 
-        <div class="inicio__visual" aria-hidden="true">
+        <div class="inicio__visual" aria-hidden="true" data-reveal="scale">
           <div class="visual-tecnologico">
             <div class="visual-tecnologico__marco"></div>
             <div class="visual-tecnologico__orbita visual-tecnologico__orbita--exterior"></div>
@@ -69,20 +70,20 @@
     <section class="sobre-mi" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
       <div class="contenedor sobre-mi__contenido">
         <div class="sobre-mi__presentacion">
-          <h2 class="sobre-mi__titulo" id="titulo-sobre-mi">Sobre mí</h2>
-          <p class="sobre-mi__subtitulo">Tecnología, creatividad y desarrollo.</p>
+          <h2 class="sobre-mi__titulo" id="titulo-sobre-mi" data-reveal="up">Sobre mí</h2>
+          <p class="sobre-mi__subtitulo" data-reveal="up">Tecnología, creatividad y desarrollo.</p>
           <div class="sobre-mi__texto">
-            <p>
+            <p data-reveal="up">
               Soy una persona interesada en la tecnología y el desarrollo de soluciones digitales.
               Me gusta crear proyectos que combinen funcionalidad, diseño y una buena experiencia
               para el usuario.
             </p>
-            <p>
+            <p data-reveal="up">
               Cuento con formación técnica en Informática y conocimientos en desarrollo web y
               programación. Me interesa seguir aprendiendo, afrontar nuevos desafíos y mejorar mis
               habilidades a través de proyectos reales.
             </p>
-            <p>
+            <p data-reveal="up">
               Mi objetivo es desarrollarme profesionalmente en el área de sistemas, aportando tanto
               mis conocimientos técnicos como mi capacidad para resolver problemas y trabajar en
               equipo.
@@ -90,7 +91,7 @@
           </div>
         </div>
 
-        <aside class="sobre-mi__tarjeta" aria-labelledby="titulo-formacion">
+        <aside class="sobre-mi__tarjeta" aria-labelledby="titulo-formacion" data-reveal="right">
           <h3 class="sobre-mi__tarjeta-titulo" id="titulo-formacion">Formación y conocimientos</h3>
           <ul class="sobre-mi__lista">
             <li>Formación técnica con orientación en Informática.</li>
@@ -105,63 +106,67 @@
 
     <section class="habilidades" id="habilidades" aria-labelledby="titulo-habilidades">
       <div class="contenedor habilidades__contenido">
-        <h2 class="habilidades__titulo" id="titulo-habilidades">Habilidades</h2>
+        <h2 class="habilidades__titulo" id="titulo-habilidades" data-reveal="up">Habilidades</h2>
 
         <div class="habilidades__grid">
-          <article class="habilidad-card">
-            <h3 class="habilidad-card__titulo">Desarrollo web</h3>
+          <article class="habilidad-card" data-reveal="up">
+            <h3 class="habilidad-card__titulo">FRONTEND</h3>
+            <p class="habilidad-card__descripcion">Tecnologías para construir interfaces web.</p>
             <ul class="habilidad-card__lista">
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/html5.svg" alt="" aria-hidden="true">
                 <span>HTML5</span>
               </li>
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/css3.svg" alt="" aria-hidden="true">
                 <span>CSS3</span>
               </li>
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/javascript.svg" alt="" aria-hidden="true">
                 <span>JavaScript</span>
-              </li>
-              <li class="habilidad-item">
-                <img class="habilidad-item__icono" src="recursos/iconos/php.svg" alt="" aria-hidden="true">
-                <span>PHP</span>
               </li>
             </ul>
           </article>
 
-          <article class="habilidad-card">
-            <h3 class="habilidad-card__titulo">Programación</h3>
+          <article class="habilidad-card" data-reveal="up">
+            <h3 class="habilidad-card__titulo">BACKEND</h3>
+            <p class="habilidad-card__descripcion">Lenguajes para la lógica del lado del servidor.</p>
             <ul class="habilidad-card__lista">
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
+                <img class="habilidad-item__icono" src="recursos/iconos/php.svg" alt="" aria-hidden="true">
+                <span>PHP</span>
+              </li>
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/java.svg" alt="" aria-hidden="true">
                 <span>Java</span>
               </li>
             </ul>
           </article>
 
-          <article class="habilidad-card">
-            <h3 class="habilidad-card__titulo">Bases de datos</h3>
+          <article class="habilidad-card" data-reveal="up">
+            <h3 class="habilidad-card__titulo">BASE DE DATOS</h3>
+            <p class="habilidad-card__descripcion">Organización y consulta de información.</p>
             <ul class="habilidad-card__lista">
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/mysql.svg" alt="" aria-hidden="true">
                 <span>MySQL</span>
               </li>
             </ul>
           </article>
 
-          <article class="habilidad-card">
-            <h3 class="habilidad-card__titulo">Herramientas</h3>
+          <article class="habilidad-card" data-reveal="up">
+            <h3 class="habilidad-card__titulo">HERRAMIENTAS</h3>
+            <p class="habilidad-card__descripcion">Herramientas para desarrollar y gestionar proyectos.</p>
             <ul class="habilidad-card__lista">
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/git.svg" alt="" aria-hidden="true">
                 <span>Git</span>
               </li>
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono habilidad-item__icono--github" src="recursos/iconos/github.svg" alt="" aria-hidden="true">
                 <span>GitHub</span>
               </li>
-              <li class="habilidad-item">
+              <li class="habilidad-item" data-reveal="up">
                 <img class="habilidad-item__icono" src="recursos/iconos/vscode.svg" alt="" aria-hidden="true">
                 <span>Visual Studio Code</span>
               </li>
@@ -173,15 +178,15 @@
 
     <section class="proyectos" id="proyectos" aria-labelledby="titulo-proyectos">
       <div class="contenedor proyectos__contenido">
-        <h2 class="proyectos__titulo" id="titulo-proyectos">Proyectos</h2>
+        <h2 class="proyectos__titulo" id="titulo-proyectos" data-reveal="up">Proyectos</h2>
 
-        <article class="proyecto-card" aria-labelledby="titulo-nutritraining">
+        <article class="proyecto-card" aria-labelledby="titulo-nutritraining" data-reveal="up">
           <div class="proyecto-card__principal">
-            <figure class="proyecto-card__captura">
+            <figure class="proyecto-card__captura" data-reveal="left">
               <figcaption>Espacio para una captura real del proyecto</figcaption>
             </figure>
 
-            <div class="proyecto-card__resumen">
+            <div class="proyecto-card__resumen" data-reveal="right">
               <div class="proyecto-card__marcadores">
                 <span class="proyecto-card__tipo">Proyecto personal</span>
                 <span class="proyecto-card__estado">
@@ -205,33 +210,33 @@
                 Funcionalidades principales
               </h4>
               <ul class="proyecto-card__lista">
-                <li>Calculadora nutricional para estimar requerimientos calóricos y distribución de macronutrientes.</li>
-                <li>Planes de alimentación semanales para pérdida de peso, ganancia muscular y mantenimiento físico.</li>
-                <li>Información sobre nutrición deportiva, macronutrientes e hidratación.</li>
-                <li>Muro de motivación con frases de deportistas y posibilidad de publicar contenido.</li>
-                <li>Juegos educativos relacionados con la nutrición.</li>
-                <li>Acceso desde dispositivos móviles mediante código QR.</li>
+                <li data-reveal="up">Calculadora nutricional para estimar requerimientos calóricos y distribución de macronutrientes.</li>
+                <li data-reveal="up">Planes de alimentación semanales para pérdida de peso, ganancia muscular y mantenimiento físico.</li>
+                <li data-reveal="up">Información sobre nutrición deportiva, macronutrientes e hidratación.</li>
+                <li data-reveal="up">Muro de motivación con frases de deportistas y posibilidad de publicar contenido.</li>
+                <li data-reveal="up">Juegos educativos relacionados con la nutrición.</li>
+                <li data-reveal="up">Acceso desde dispositivos móviles mediante código QR.</li>
               </ul>
             </section>
 
-            <aside class="proyecto-card__tecnologias" aria-labelledby="titulo-tecnologias-proyecto">
+            <aside class="proyecto-card__tecnologias" aria-labelledby="titulo-tecnologias-proyecto" data-reveal="right">
               <h4 class="proyecto-card__subtitulo" id="titulo-tecnologias-proyecto">
                 Tecnologías utilizadas
               </h4>
               <ul class="proyecto-card__tecnologias-lista">
-                <li>
+                <li data-reveal="up">
                   <img src="recursos/iconos/html5.svg" alt="" aria-hidden="true">
                   <span>HTML5</span>
                 </li>
-                <li>
+                <li data-reveal="up">
                   <img src="recursos/iconos/css3.svg" alt="" aria-hidden="true">
                   <span>CSS3</span>
                 </li>
-                <li>
+                <li data-reveal="up">
                   <img src="recursos/iconos/javascript.svg" alt="" aria-hidden="true">
                   <span>JavaScript</span>
                 </li>
-                <li>
+                <li data-reveal="up">
                   <img src="recursos/iconos/php.svg" alt="" aria-hidden="true">
                   <span>PHP</span>
                 </li>
@@ -250,8 +255,8 @@
       <div class="contenedor contacto__contenido">
         <div class="contacto__panel">
           <div class="contacto__presentacion">
-            <h2 class="contacto__titulo" id="titulo-contacto">Contacto</h2>
-            <p class="contacto__mensaje">
+            <h2 class="contacto__titulo" id="titulo-contacto" data-reveal="up">Contacto</h2>
+            <p class="contacto__mensaje" data-reveal="up">
               Si querés conversar sobre una propuesta, una oportunidad o tenés alguna consulta,
               escribime. Será un gusto leerte.
             </p>
@@ -260,13 +265,14 @@
               href="https://mail.google.com/mail/?view=cm&fs=1&to=eliashernanolmedo@gmail.com&su=Consulta%20desde%20mi%20portfolio"
               target="_blank"
               rel="noopener noreferrer"
+              data-reveal="up"
             >
               Enviar mensaje
             </a>
           </div>
 
           <address class="contacto__enlaces" aria-label="Medios de contacto y perfiles profesionales">
-            <a class="contacto__enlace contacto__enlace--correo" href="mailto:eliashernanolmedo@gmail.com">
+            <a class="contacto__enlace contacto__enlace--correo" href="mailto:eliashernanolmedo@gmail.com" data-reveal="right">
               <span class="contacto__etiqueta">Correo electrónico</span>
               <span class="contacto__valor">eliashernanolmedo@gmail.com</span>
             </a>
@@ -275,6 +281,7 @@
               href="https://www.linkedin.com/in/elias-hern%C3%A1n-olmedo"
               target="_blank"
               rel="noopener noreferrer"
+              data-reveal="right"
             >
               <span class="contacto__etiqueta">LinkedIn</span>
               <span class="contacto__valor">Ver perfil profesional</span>
@@ -284,6 +291,7 @@
               href="https://github.com/olmedoElias6"
               target="_blank"
               rel="noopener noreferrer"
+              data-reveal="right"
             >
               <span class="contacto__etiqueta">GitHub</span>
               <span class="contacto__valor">Ver perfil</span>
