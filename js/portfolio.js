@@ -16,7 +16,16 @@
     "(prefers-reduced-motion: reduce)",
   );
   const reduceMotion = motionPreference.matches;
+  const readingLineOffset = 32;
   let activeSectionId = null;
+  let pendingNavigationTarget = null;
+  let pendingNavigationTimer = 0;
+
+  const clearPendingNavigation = () => {
+    pendingNavigationTarget = null;
+    window.clearTimeout(pendingNavigationTimer);
+    pendingNavigationTimer = 0;
+  };
 
   const moveNavigationIndicator = (activeLink, ensureVisible) => {
     if (!navigationIndicator) {
@@ -97,7 +106,8 @@
   };
 
   const findSectionAtReadingLine = () => {
-    const readingLine = header.getBoundingClientRect().bottom + 24;
+    const readingLine =
+      header.getBoundingClientRect().bottom + readingLineOffset;
 
     return sections.find((section) => {
       const bounds = section.getBoundingClientRect();
@@ -113,8 +123,43 @@
       ? sections[sections.length - 1]
       : findSectionAtReadingLine();
 
+    if (pendingNavigationTarget) {
+      if (section && section.id === pendingNavigationTarget) {
+        clearPendingNavigation();
+      } else {
+        setActiveSection(pendingNavigationTarget, ensureIndicatorVisible);
+        return;
+      }
+    }
+
     if (section) {
       setActiveSection(section.id, ensureIndicatorVisible);
+    }
+  };
+
+  const navigateToSection = (sectionId) => {
+    if (!sectionIds.has(sectionId)) {
+      return;
+    }
+
+    const currentSection = findSectionAtReadingLine();
+    const isAtPageBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 1;
+    const lastSection = sections[sections.length - 1];
+    const targetIsCurrent =
+      (currentSection && currentSection.id === sectionId) ||
+      (isAtPageBottom && lastSection && lastSection.id === sectionId);
+
+    window.clearTimeout(pendingNavigationTimer);
+    pendingNavigationTarget = targetIsCurrent ? null : sectionId;
+    setActiveSection(sectionId, true);
+
+    if (pendingNavigationTarget) {
+      pendingNavigationTimer = window.setTimeout(() => {
+        clearPendingNavigation();
+        updateActiveSection();
+      }, 2400);
     }
   };
 
@@ -122,7 +167,7 @@
     const sectionId = link.hash.slice(1);
 
     if (sectionIds.has(sectionId)) {
-      link.addEventListener("click", () => setActiveSection(sectionId));
+      link.addEventListener("click", () => navigateToSection(sectionId));
     }
   });
 
@@ -137,10 +182,24 @@
       updateActiveSection();
       activeUpdateScheduled = false;
     });
+
+    if (pendingNavigationTarget) {
+      window.clearTimeout(pendingNavigationTimer);
+      pendingNavigationTimer = window.setTimeout(() => {
+        clearPendingNavigation();
+        updateActiveSection();
+      }, 220);
+    }
   };
 
   window.addEventListener("scroll", scheduleActiveSectionUpdate, {
     passive: true,
+  });
+  window.addEventListener("scrollend", () => {
+    if (pendingNavigationTarget) {
+      clearPendingNavigation();
+      updateActiveSection();
+    }
   });
 
   if ("IntersectionObserver" in window) {
@@ -153,7 +212,7 @@
 
       const viewportHeight = window.innerHeight;
       const readingLine = Math.min(
-        Math.ceil(header.getBoundingClientRect().bottom + 24),
+        Math.ceil(header.getBoundingClientRect().bottom + readingLineOffset),
         viewportHeight - 1,
       );
       const bottomInset = Math.max(0, viewportHeight - readingLine - 1);

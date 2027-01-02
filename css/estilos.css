@@ -22,7 +22,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   margin: 0;
   background: var(--color-negro);
   color: var(--color-blanco);
@@ -575,6 +574,10 @@ a:focus-visible {
     scroll-padding-top: 148px;
   }
 
+  .inicio__contenido {
+    padding-top: calc(10rem + env(safe-area-inset-top, 0px));
+  }
+
   .encabezado__interior {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -679,7 +682,7 @@ a:focus-visible {
   .inicio__contenido {
     grid-template-columns: 1fr;
     gap: 1rem;
-    padding-block: 5rem 3rem;
+    padding-block: calc(10rem + env(safe-area-inset-top, 0px)) 3rem;
   }
 
   .inicio__titulo {
@@ -743,7 +746,7 @@ a:focus-visible {
   grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.8fr);
   align-items: center;
   gap: clamp(3rem, 8vw, 7rem);
-  padding-block: clamp(5rem, 10vw, 8rem);
+  padding-block: clamp(3.5rem, 6vw, 5rem);
 }
 
 .sobre-mi__presentacion {
@@ -856,7 +859,7 @@ a:focus-visible {
 
 @media (max-width: 640px) {
   .sobre-mi__contenido {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   .sobre-mi__tarjeta {
@@ -872,7 +875,7 @@ a:focus-visible {
 }
 
 .habilidades__contenido {
-  padding-block: clamp(4.5rem, 9vw, 7rem);
+  padding-block: clamp(3.25rem, 6vw, 5rem);
 }
 
 .habilidades__titulo {
@@ -1017,7 +1020,7 @@ a:focus-visible {
 
 @media (max-width: 480px) {
   .habilidades__contenido {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   .habilidades__grid {
@@ -1033,7 +1036,7 @@ a:focus-visible {
 }
 
 .proyectos__contenido {
-  padding-block: clamp(4.5rem, 9vw, 7rem);
+  padding-block: clamp(3.25rem, 6vw, 5rem);
 }
 
 .proyectos__titulo {
@@ -1249,18 +1252,29 @@ a:focus-visible {
 @media (max-width: 760px) {
   .proyecto-card__principal,
   .proyecto-card__detalles {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proyecto-card__captura,
+  .proyecto-card__resumen {
+    min-width: 0;
   }
 
   .proyecto-card__captura {
-    min-height: 200px;
+    min-height: 0;
     aspect-ratio: 16 / 8;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .proyecto-card__captura {
+    min-height: clamp(10rem, 22vw, 12rem);
   }
 }
 
 @media (max-width: 480px) {
   .proyectos__contenido {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   .proyecto-card__principal,
@@ -1269,7 +1283,6 @@ a:focus-visible {
   }
 
   .proyecto-card__captura {
-    min-height: 170px;
     padding: 1rem;
   }
 
@@ -1286,7 +1299,7 @@ a:focus-visible {
 }
 
 .contacto__contenido {
-  padding-block: clamp(4.5rem, 9vw, 7rem);
+  padding-block: clamp(3.25rem, 6vw, 5rem);
 }
 
 .contacto__panel {
@@ -1374,7 +1387,7 @@ a:focus-visible {
 
 @media (max-width: 480px) {
   .contacto__contenido {
-    padding-block: 4.5rem;
+    padding-block: 3rem;
   }
 
   .contacto__panel {
